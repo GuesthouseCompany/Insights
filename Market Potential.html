@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guesthouse Market Potential Presentation</title>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Work Sans', sans-serif;
+            background: #F3ECE5;
+            color: #333333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .slide {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            margin-bottom: 2vh;
+            background: #F3ECE5;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        /* Brand Header */
+        .brand-header {
+            height: 80px;
+            padding: 0 60px;
+            border-bottom: 2px solid #916B49;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #F3ECE5;
+            z-index: 10;
+            flex-shrink: 0;
+        }
+        
+        .logo-text {
+            font-family: 'Work Sans', sans-serif;
+            font-size: 24px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            color: #333333;
+        }
+        
+        .slide-number {
+            font-family: 'Work Sans', sans-serif;
+            font-size: 20px;
+            font-weight: 400;
+            color: #916B49;
+        }
+        
+        /* Slide Content */
+        .slide-content {
+            flex: 1;
+            padding: 40px 60px 60px;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+        
+        .slide-title {
+            font-family: 'EB Garamond', Georgia, serif;
+            font-size: 42px;
+            font-weight: 500;
+            color: #333333;
+            margin-bottom: 12px;
+            line-height: 1.2;
+        }
+        
+        .slide-subtitle {
+            font-family: 'Work Sans', sans-serif;
+            font-size: 16px;
+            color: #916B49;
+            margin-bottom: 36px;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* Metrics Grid */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-bottom: 36px;
+        }
+        
+        .metric-card {
+            background: #FFFFFF;
+            border: 1px solid #916B49;
+            padding: 24px 20px;
+            position: relative;
+            min-height: 120px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .metric-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: #916B49;
+        }
+        
+        .metric-value {
+            font-family: 'Work Sans', sans-serif;
+            font-size: 32px;
+            font-weight: 600;
+            color: #333333;
+            margin-bottom: 6px;
+            line-height: 1;
+        }
+        
+        .metric-label {
+            font-family: 'Work Sans', sans-serif;
+            font-size: 11px;
+            color: #916B49;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+        
+        .metric-detail {
+            font-family: 'EB Garamond', Georgia, serif;
+            font-size: 13px;
+            color: #666;
+            font-style: italic;
+            line-height: 1.2;
+        }
+        
+        /* Bullet Points */
+        .bullet-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 24px;
+        }
+        
+        .bullet-section {
+            background: #FFFFFF;
+            border: 1px solid #916B49;
+            padding: 30px;
+            position: relative;
+        }
+        
+        .bullet-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: #916B49;
+        }
+        
+        .bullet-section h3 {
+            font-family: 'Work Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            color: #916B49;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 18px;
+        }
+        
+        .bullet-section ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .bullet-section li {
+            font-family: 'EB Garamond', Georgia, serif;
+            font-size: 15px;
+            color: #333333;
+            margin-bottom: 12px;
+            padding-left: 18px;
+            position: relative;
+            line-height: 1.4;
+        }
+        
+        .bullet-section li::before {
+            content: '•';
+            color: #916B49;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+            font-size: 16px;
+        }
+        
+        .bullet-section strong {
+            font-family: 'Work Sans', sans-serif;
+            font-weight: 600;
+            color: #333333;
+        }
+        
+        /* Chart Container */
+        .chart-container {
+            background: #FFFFFF;
+            border: 1px solid #916B49;
+            padding: 30px;
+            margin-bottom: 24px;
+            position: relative;
+        }
+        
+        .chart-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: #916B49;
+        }
+        
+        .chart-header {
+            font-family: 'Work Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            color: #916B49;
+            margin-bottom: 24px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* Executive Summary */
+        .executive-summary {
+            background: #333333;
+            color: #F3ECE5;
+            padding: 30px;
+            margin-top: 24px;
+            position: relative;
+        }
+        
+        .executive-summary::after {
+            content: '';
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            width: 40px;
+            height: 40px;
+            border: 2px solid #916B49;
+            transform: rotate(45deg);
+        }
+        
+        .executive-summary h3 {
+            font-family: 'Work Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #F3ECE5;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .executive-summary p {
+            font-family: 'EB Garamond', Georgia, serif;
+            font-size: 16px;
+            line-height: 1.5;
+            color: #F3ECE5;
+        }
+        
+        /* Footer */
+        .slide-footer {
+            height: 60px;
+            padding: 0 60px;
+            background: #F3ECE5;
+            border-top: 1px solid #916B49;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: 'Work Sans', sans-serif;
+            font-size: 10px;
+            color: #916B49;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            flex-shrink: 0;
+        }
+        
+        /* Single Column Layout */
+        .single-column .bullet-section {
+            margin-bottom: 20px;
+        }
+        
+        @media print {
+            .slide { 
+                page-break-after: always;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Slide 1: Market Size & Growth -->
+    <div class="slide">
+        <div class="brand-header">
+            <div class="logo-text">GUESTHOUSE</div>
+            <div class="slide-number">01</div>
+        </div>
+        
+        <div class="slide-content">
+            <div class="slide-title">Market Size & Growth Trajectory</div>
+            <div class="slide-subtitle">Corporate Retreat Industry Scale & Momentum</div>
+            
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-value">$511B</div>
+                    <div class="metric-label">Global TAM</div>
+                    <div class="metric-detail">Belgium GDP equivalent</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">$500B</div>
+                    <div class="metric-label">STR Revenue</div>
+                    <div class="metric-detail">By 2030, surpassing hotels</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">25%</div>
+                    <div class="metric-label">Corporate Mix</div>
+                    <div class="metric-detail">Lake Tahoe bookings</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">60%</div>
+                    <div class="metric-label">Budget Alignment</div>
+                    <div class="metric-detail">Under $50K per retreat</div>
+                </div>
+            </div>
+            
+            <div class="bullet-grid">
+                <div class="bullet-section">
+                    <h3>Market Size & Growth Trajectory</h3>
+                    <ul>
+                        <li><strong>Massive TAM</strong>: Corporate retreats are part of a $511 billion industry by 2030 - think of this like the entire GDP of Belgium being spent on corporate experiences and team building</li>
+                        <li><strong>STR industry momentum</strong>: Short-term rentals projected to hit $500B globally by 2030, surpassing traditional hotels - Guesthouse is riding this macro wave, not fighting it</li>
+                        <li><strong>Corporate segment dominance</strong>: 25% of all Lake Tahoe bookings are corporate stays - this isn't a niche market, it's a core revenue driver in lifestyle destinations</li>
+                    </ul>
+                </div>
+                
+                <div class="bullet-section">
+                    <h3>Proven Customer Base</h3>
+                    <ul>
+                        <li><strong>Tech giants validated</strong>: Major tech companies (Google, Meta, Amazon, Intel) already using similar venues - the demand is validated, not theoretical</li>
+                        <li><strong>Budget alignment</strong>: Research shows 60% of small companies spend under $50K per retreat - Guesthouse's premium positioning targets the right segment willing to pay for quality</li>
+                        <li><strong>Geographic advantage</strong>: Bay Area proximity to innovation hubs creates natural demand pipeline - like opening a ski resort at the base of Aspen</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="executive-summary">
+                <h3>Market Opportunity</h3>
+                <p>The corporate retreat market represents a half-trillion dollar opportunity driven by remote work, team building needs, and preference for unique experiences over traditional hotels. Guesthouse captures a premium slice of this expanding market with validated demand from industry leaders.</p>
+            </div>
+        </div>
+        
+        <div class="slide-footer">
+            <div>Source: Plan Retreat 2023, Allied Market Research, Internal Analysis</div>
+            <div>Confidential & Proprietary</div>
+        </div>
+    </div>
+
+    <!-- Slide 2: Market-by-Market TAM -->
+    <div class="slide">
+        <div class="brand-header">
+            <div class="logo-text">GUESTHOUSE</div>
+            <div class="slide-number">02</div>
+        </div>
+        
+        <div class="slide-content">
+            <div class="slide-title">Lifestyle Market Penetration</div>
+            <div class="slide-subtitle">Geographic TAM & Reasonable Market Capture</div>
+            
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-value">$795M</div>
+                    <div class="metric-label">Combined TAM</div>
+                    <div class="metric-detail">14 lifestyle markets</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">109</div>
+                    <div class="metric-label">Total Properties</div>
+                    <div class="metric-detail">Avg 8 per market</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">$111M</div>
+                    <div class="metric-label">GH Revenue</div>
+                    <div class="metric-detail">Target by 2035</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">13.9%</div>
+                    <div class="metric-label">Market Penetration</div>
+                    <div class="metric-detail">Reasonable capture</div>
+                </div>
+            </div>
+            
+            <div class="chart-container" style="height: 280px;">
+                <div class="chart-header">Target Lifestyle Markets</div>
+                <canvas id="marketChart"></canvas>
+            </div>
+            
+            <div class="bullet-grid">
+                <div class="bullet-section">
+                    <h3>Premium Pricing Power</h3>
+                    <ul>
+                        <li><strong>Prototype market validation</strong>: Our initial lifestyle market commands $450/night vs $200 national average (2.25X premium) - proving the model works like a luxury car dealership in an affluent suburb</li>
+                        <li><strong>Guesthouse premium</strong>: Our model delivers $722 ADR per room and RevPAR 4X the national average - we're not just participating in premium pricing, we're defining it</li>
+                        <li><strong>Supply-constrained market</strong>: Lifestyle markets lack hotel inventory of major metros, creating sustained pricing power as corporate travel increases</li>
+                    </ul>
+                </div>
+                
+                <div class="bullet-section">
+                    <h3>Competitive Market Dynamics</h3>
+                    <ul>
+                        <li><strong>First-mover benefit</strong>: "Distributed hotel" model with grandfathered DMUR zoning creates regulatory moats in supply-constrained markets</li>
+                        <li><strong>Modest footprint</strong>: Average of 8 properties per market leaves room for competition while capturing value</li>
+                        <li><strong>Geographic diversification</strong>: 14 lifestyle markets from San Francisco ($180M TAM) to Jackson Hole ($15M TAM)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="slide-footer">
+            <div>Guesthouse Market Analysis 2025</div>
+            <div>Confidential & Proprietary</div>
+        </div>
+    </div>
+
+    <!-- Slide 3: Competitive Growth Trajectory -->
+    <div class="slide">
+        <div class="brand-header">
+            <div class="logo-text">GUESTHOUSE</div>
+            <div class="slide-number">03</div>
+        </div>
+        
+        <div class="slide-content">
+            <div class="slide-title">Competitive Growth Trajectory</div>
+            <div class="slide-subtitle">Outpacing Hospitality Leaders in Scale & Speed</div>
+            
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-value">10x</div>
+                    <div class="metric-label">Unit Growth</div>
+                    <div class="metric-detail">Year 1 to Year 5</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">3.2x</div>
+                    <div class="metric-label">vs 1 Hotels</div>
+                    <div class="metric-detail">Faster unit expansion</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">272x</div>
+                    <div class="metric-label">Revenue Growth</div>
+                    <div class="metric-detail">10-year trajectory</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">45%</div>
+                    <div class="metric-label">CAGR</div>
+                    <div class="metric-detail">Properties 2025-2035</div>
+                </div>
+            </div>
+            
+            <div class="chart-container" style="height: 280px;">
+                <div class="chart-header">Unit Growth Comparison: Hospitality Leaders</div>
+                <canvas id="competitorChart"></canvas>
+            </div>
+            
+            <div class="bullet-grid">
+                <div class="bullet-section">
+                    <h3>Growth Velocity Benchmarks</h3>
+                    <ul>
+                        <li><strong>Outpacing luxury hospitality</strong>: 45% unit CAGR vs 1 Hotels' 14% - like comparing a rocket ship to a commercial airliner</li>
+                        <li><strong>Asset-light advantage</strong>: While 1 Hotels builds from ground up, Guesthouse converts existing premium inventory for faster deployment</li>
+                        <li><strong>Capital efficient scale</strong>: $69.6M to reach 99 properties vs $2B+ for comparable luxury hotel portfolio</li>
+                    </ul>
+                </div>
+                
+                <div class="bullet-section">
+                    <h3>Market Timing Advantage</h3>
+                    <ul>
+                        <li><strong>Post-Airbnb sophistication</strong>: Capturing demand for professional hospitality standards that pure STR platforms can't deliver</li>
+                        <li><strong>Corporate travel evolution</strong>: 25% corporate mix in lifestyle markets shows validated B2B demand beyond leisure STR</li>
+                        <li><strong>First-mover positioning</strong>: Building category-defining brand before hospitality giants recognize the opportunity</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="executive-summary">
+                <h3>Competitive Positioning</h3>
+                <p>Guesthouse isn't just growing fast - it's creating a new hospitality category at venture-scale velocity. By the time traditional hotel chains recognize this opportunity, we'll have secured the best inventory in the best markets with unassailable local advantages.</p>
+            </div>
+        </div>
+        
+        <div class="slide-footer">
+            <div>Competitive Analysis: STR Global, Hotel Investment Today, Company Reports</div>
+            <div>Confidential & Proprietary</div>
+        </div>
+    </div>
+
+    <!-- Slide 4: Scalable Growth Model -->
+    <div class="slide">
+        <div class="brand-header">
+            <div class="logo-text">GUESTHOUSE</div>
+            <div class="slide-number">04</div>
+        </div>
+        
+        <div class="slide-content">
+            <div class="slide-title">Scalable Financial Model</div>
+            <div class="slide-subtitle">From Corner Store to Regional Supermarket Chain</div>
+            
+            <div class="chart-container" style="height: 280px;">
+                <div class="chart-header">10-Year Growth Projection</div>
+                <canvas id="growthChart"></canvas>
+            </div>
+            
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-value">99</div>
+                    <div class="metric-label">Peak Portfolio</div>
+                    <div class="metric-detail">By 2035</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">$101M</div>
+                    <div class="metric-label">Peak Revenue</div>
+                    <div class="metric-detail">Annual run rate</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">19.5%</div>
+                    <div class="metric-label">Target IRR</div>
+                    <div class="metric-detail">Institutional returns</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">44.8%</div>
+                    <div class="metric-label">NOI Margin</div>
+                    <div class="metric-detail">Property level</div>
+                </div>
+            </div>
+            
+            <div class="bullet-grid">
+                <div class="bullet-section">
+                    <h3>Scalable Financial Model</h3>
+                    <ul>
+                        <li><strong>Clear growth trajectory</strong>: From 1 home ($372K revenue) in 2025 to 99 homes ($101M revenue) by 2035 - that's like scaling from a corner store to a regional supermarket chain</li>
+                        <li><strong>Strong unit economics</strong>: 19.5% IRR target with 44.8% NOI margins at the property level - each new property is highly accretive</li>
+                        <li><strong>Multiple exit strategies</strong>: Cash flow for 5 years plus sale opportunities on cap rate or HPA basis</li>
+                    </ul>
+                </div>
+                
+                <div class="bullet-section">
+                    <h3>Scale Benchmarks</h3>
+                    <ul>
+                        <li><strong>Boutique hotel comparison</strong>: At 99 properties by 2035, rivals boutique hotel chains like 1 Hotels (39 properties) while maintaining higher margins</li>
+                        <li><strong>Market validation</strong>: 13.9% penetration of $795M lifestyle market TAM shows reasonable capture with room for competition</li>
+                        <li><strong>Capital efficiency</strong>: $69.6M total investment to reach $101M annual revenue demonstrates strong capital productivity</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="executive-summary">
+                <h3>Scale Validation</h3>
+                <p>This isn't just growth - it's building a new category of hospitality at institutional scale. The distributed hotel model creates defendable advantages while the market-by-market approach shows disciplined expansion capturing reasonable market share across diverse lifestyle destinations.</p>
+            </div>
+        </div>
+        
+        <div class="slide-footer">
+            <div>Guesthouse Campus Growth Plan v4.0</div>
+            <div>Confidential & Proprietary</div>
+        </div>
+    </div>
+
+    <!-- Slide 5: Investment Thesis -->
+    <div class="slide">
+        <div class="brand-header">
+            <div class="logo-text">GUESTHOUSE</div>
+            <div class="slide-number">05</div>
+        </div>
+        
+        <div class="slide-content">
+            <div class="slide-title">Investment Thesis</div>
+            <div class="slide-subtitle">Market Ready, Scale Proven, Returns Compelling</div>
+            
+            <div class="single-column">
+                <div class="bullet-section">
+                    <h3>Market Size Validation</h3>
+                    <ul>
+                        <li>The market isn't just big enough - it's <strong>underserved by hospitality solutions designed for modern corporate retreats</strong></li>
+                        <li><strong>Half-trillion dollar opportunity</strong> with validated demand from tech giants already using similar venues</li>
+                        <li><strong>Geographic TAM approach</strong>: $795M across 14 lifestyle markets with 13.9% penetration shows reasonable, defensible market capture</li>
+                    </ul>
+                </div>
+                
+                <div class="bullet-section">
+                    <h3>Competitive Differentiation</h3>
+                    <ul>
+                        <li><strong>Distributed hotel model</strong> combines operational excellence of luxury hotels with authentic vacation rental experience</li>
+                        <li><strong>First-mover advantage</strong> in supply-constrained markets with grandfathered zoning advantages</li>
+                        <li><strong>Premium positioning</strong> captures highest-value segment willing to pay for quality and unique experiences</li>
+                    </ul>
+                </div>
+                
+                <div class="bullet-section">
+                    <h3>Financial Performance</h3>
+                    <ul>
+                        <li><strong>Proven unit economics</strong>: 44.8% NOI margins with 19.5% IRR target across portfolio</li>
+                        <li><strong>Reasonable market capture</strong>: 13.9% penetration across lifestyle markets with average 8 properties per market</li>
+                        <li><strong>Clear path to scale</strong>: From $372K to $101M revenue demonstrates replicable, scalable model</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="executive-summary">
+                <h3>Bottom Line</h3>
+                <p>Guesthouse captures a meaningful share of a growing, underserved market with a differentiated model that delivers institutional returns. The scale question isn't whether the market is big enough - it's how much of this half-trillion dollar opportunity we can capture with our first-mover advantage and disciplined geographic expansion.</p>
+            </div>
+        </div>
+        
+        <div class="slide-footer">
+            <div>Investment Committee Presentation</div>
+            <div>Confidential & Proprietary</div>
+        </div>
+    </div>
+
+    <script>
+        // Chart.js configuration with Guesthouse brand colors
+        Chart.defaults.font.family = "'Work Sans', sans-serif";
+        Chart.defaults.color = '#333333';
+        Chart.defaults.font.size = 11;
+        
+        // Guesthouse color palette
+        const colors = {
+            viszla: '#916B49',
+            black: '#333333',
+            tan: '#F3ECE5',
+            accent: '#B8957A',
+            light: '#E5DDD5',
+            white: '#FFFFFF'
+        };
+        
+        // Market TAM Chart
+        if (document.getElementById('marketChart')) {
+            new Chart(document.getElementById('marketChart'), {
+                type: 'bar',
+                data: {
+                    labels: ['SF Bay Area', 'Los Angeles', 'Seattle', 'Denver', 'Napa/Sonoma', 'Austin', 'Other Markets'],
+                    datasets: [
+                        {
+                            label: 'Market TAM ($M)',
+                            data: [180, 140, 75, 55, 60, 50, 235],
+                            backgroundColor: colors.viszla,
+                            yAxisID: 'y'
+                        },
+                        {
+                            label: 'GH Properties',
+                            data: [15, 12, 10, 10, 8, 8, 46],
+                            backgroundColor: colors.black,
+                            yAxisID: 'y1'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'top',
+                            labels: {
+                                font: { family: "'Work Sans', sans-serif", size: 10 },
+                                padding: 15
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            type: 'linear',
+                            display: true,
+                            position: 'left',
+                            title: { 
+                                display: true, 
+                                text: 'Market TAM ($M)',
+                                font: { size: 10 }
+                            },
+                            grid: { color: colors.light },
+                            ticks: { font: { size: 9 } }
+                        },
+                        y1: {
+                            type: 'linear',
+                            display: true,
+                            position: 'right',
+                            title: { 
+                                display: true, 
+                                text: 'GH Properties',
+                                font: { size: 10 }
+                            },
+                            grid: { drawOnChartArea: false },
+                            ticks: { font: { size: 9 } }
+                        },
+                        x: { 
+                            grid: { display: false },
+                            ticks: { font: { size: 9 } }
+                        }
+                    }
+                }
+            });
+        }
+        
+        // Competitor Growth Chart
+        if (document.getElementById('competitorChart')) {
+            new Chart(document.getElementById('competitorChart'), {
+                type: 'line',
+                data: {
+                    labels: ['Year 1', 'Year 2', 'Year 3', 'Year 4', 'Year 5', 'Year 6', 'Year 7', 'Year 8', 'Year 9', 'Year 10'],
+                    datasets: [
+                        {
+                            label: 'Guesthouse Properties',
+                            data: [1, 8, 20, 35, 45, 55, 65, 75, 85, 99],
+                            borderColor: colors.viszla,
+                            backgroundColor: colors.viszla + '30',
+                            tension: 0.3,
+                            borderWidth: 3,
+                            pointRadius: 4
+                        },
+                        {
+                            label: '1 Hotels (scaled)',
+                            data: [1, 3, 7, 12, 14, 18, 22, 26, 30, 35],
+                            borderColor: colors.black,
+                            backgroundColor: colors.black + '30',
+                            tension: 0.3,
+                            borderWidth: 2,
+                            pointRadius: 3,
+                            borderDash: [5, 5]
+                        },
+                        {
+                            label: 'Airbnb Growth Trajectory',
+                            data: [1, 2, 4, 8, 15, 25, 40, 60, 85, 120],
+                            borderColor: colors.accent,
+                            backgroundColor: colors.accent + '30',
+                            tension: 0.3,
+                            borderWidth: 2,
+                            pointRadius: 3,
+                            borderDash: [10, 3]
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'top',
+                            labels: {
+                                font: { family: "'Work Sans', sans-serif", size: 10 },
+                                padding: 15
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            title: { 
+                                display: true, 
+                                text: 'Number of Properties',
+                                font: { size: 10 }
+                            },
+                            grid: { color: colors.light },
+                            ticks: { font: { size: 9 } }
+                        },
+                        x: { 
+                            grid: { display: false },
+                            ticks: { font: { size: 9 } }
+                        }
+                    }
+                }
+            });
+        }
+        
+        // Growth Chart
+        if (document.getElementById('growthChart')) {
+            new Chart(document.getElementById('growthChart'), {
+                type: 'line',
+                data: {
+                    labels: ['2025', '2026', '2027', '2028', '2029', '2030', '2031', '2032', '2033', '2034', '2035'],
+                    datasets: [
+                        {
+                            label: 'Number of Homes',
+                            data: [1, 8, 20, 35, 45, 55, 65, 75, 85, 95, 99],
+                            borderColor: colors.viszla,
+                            backgroundColor: colors.viszla + '30',
+                            yAxisID: 'y',
+                            tension: 0.3,
+                            borderWidth: 2
+                        },
+                        {
+                            label: 'Revenue ($M)',
+                            data: [0.4, 2.7, 11.7, 24.8, 35.6, 45.9, 56.4, 67.4, 78.8, 90.6, 101.3],
+                            borderColor: colors.black,
+                            backgroundColor: colors.black + '30',
+                            yAxisID: 'y1',
+                            tension: 0.3,
+                            borderWidth: 2
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'top',
+                            labels: {
+                                font: { family: "'Work Sans', sans-serif", size: 10 },
+                                padding: 15
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            type: 'linear',
+                            display: true,
+                            position: 'left',
+                            title: { 
+                                display: true, 
+                                text: 'Number of Homes',
+                                font: { size: 10 }
+                            },
+                            grid: { color: colors.light },
+                            ticks: { font: { size: 9 } }
+                        },
+                        y1: {
+                            type: 'linear',
+                            display: true,
+                            position: 'right',
+                            title: { 
+                                display: true, 
+                                text: 'Revenue ($M)',
+                                font: { size: 10 }
+                            },
+                            grid: { drawOnChartArea: false },
+                            ticks: { font: { size: 9 } }
+                        },
+                        x: { 
+                            grid: { display: false },
+                            ticks: { font: { size: 9 } }
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
